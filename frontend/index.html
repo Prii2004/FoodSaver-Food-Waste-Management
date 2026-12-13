@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSaver - Food Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🌿</span>
+            <span>FoodSaver</span>
+        </div>
+
+        <p class="sidebar-caption">SMART FOOD MANAGEMENT</p>
+
+        <nav class="nav-menu">
+            <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+            <button class="nav-link" data-page="add-food">＋ <span>Add Food</span></button>
+            <button class="nav-link" data-page="inventory">▤ <span>My Food</span></button>
+            <button class="nav-link" data-page="suggestions">✦ <span>AI Suggestions</span></button>
+            <button class="nav-link" data-page="history">◷ <span>Usage History</span></button>
+            <button class="nav-link" data-page="profile">♙ <span>Profile</span></button>
+            <button class="nav-link" data-page="about">ⓘ <span>About</span></button>
+        </nav>
+
+        <div class="sidebar-note">
+            Reduce waste, one meal at a time.
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">FOOD MANAGEMENT</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <span class="today-label" id="todayLabel"></span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-panel">
+                <div>
+                    <p class="eyebrow">WELCOME TO FOODSAVER</p>
+                    <h2>Manage Food Smartly, Reduce Waste</h2>
+                    <p>Keep track of your food inventory and use items before they expire.</p>
+                    <button class="primary-btn" data-go="add-food">＋ Add Food Item</button>
+                </div>
+                <div class="welcome-art">🥬</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon">📦</span>
+                    <p>Total Batches</p>
+                    <strong id="totalCount">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">🌿</span>
+                    <p>Fresh Items</p>
+                    <strong id="freshCount">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <p>Near Expiry</p>
+                    <strong id="nearExpiryCount">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">⚠️</span>
+                    <p>Expired Items</p>
+                    <strong id="expiredCount">0</strong>
+                </article>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR INVENTORY</p>
+                    <h2>Recently Added Food</h2>
+                </div>
+                <button class="text-btn" data-go="inventory">View all →</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Batch Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardFoodList">
+                        <tr><td colspan="4" class="muted">Loading inventory...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ADD FOOD -->
+        <section class="page" id="add-food">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">INVENTORY</p>
+                    <h2>Add a food purchase</h2>
+                    <p class="muted">Each purchase is saved as a separate batch with its own expiry date.</p>
+                </div>
+            </div>
+
+            <form id="foodForm" class="form-card">
+                <div class="form-grid">
+
+                    <label>
+                        Food name
+                        <input type="text" id="foodName" placeholder="e.g. Milk" required maxlength="100">
+                    </label>
+
+                    <label>
+                        Category
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Dairy</option>
+                            <option>Fruits</option>
+                            <option>Vegetables</option>
+                            <option>Grains</option>
+                            <option>Meat</option>
+                            <option>Bakery</option>
+                            <option>Beverages</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Quantity
+                        <input type="number" id="quantity" min="0.01" step="0.01" placeholder="e.g. 2" required>
+                    </label>
+
+                    <label>
+                        Unit
+                        <select id="unit" required>
+                            <option value="">Select unit</option>
+                            <option value="g">Grams (g)</option>
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="ml">Millilitres (ml)</option>
+                            <option value="litre">Litre</option>
+                            <option value="packet">Packet</option>
+                            <option value="piece">Piece</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Purchase date
+                        <input type="date" id="purchaseDate" required>
+                    </label>
+
+                    <label>
+                        Expiry date
+                        <input type="date" id="expiryDate" required>
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-btn">Save Food Item</button>
+            </form>
+        </section>
+
+        <!-- INVENTORY -->
+        <section class="page" id="inventory">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR FOOD</p>
+                    <h2>Food Inventory</h2>
+                    <p class="muted">Manage available food batches and adjust their quantities.</p>
+                </div>
+                <button class="primary-btn" data-go="add-food">＋ Add Food</button>
+            </div>
+
+            <div class="inventory-accordion-group">
+                <button type="button" class="inventory-accordion"
+                    aria-expanded="false" aria-controls="availablePanel">
+                    <span>🌿 Available Food</span>
+                    <span class="accordion-arrow">⌄</span>
+                </button>
+
+                <div class="inventory-accordion-panel" id="availablePanel" hidden>
+                    <p class="muted">Fresh and near-expiry food items.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Batch Quantity</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Adjust Quantity</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="foodList">
+                                <tr><td colspan="6" class="muted">Loading inventory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="emptyMessage" class="empty-message" hidden>
+                        No available food items. Add your first item to get started.
+                    </p>
+                </div>
+            </div>
+
+            <div class="inventory-accordion-group">
+                <button type="button" class="inventory-accordion"
+                    aria-expanded="false" aria-controls="expiredPanel">
+                    <span>⚠️ Expired Items</span>
+                    <span class="accordion-arrow">⌄</span>
+                </button>
+
+                <div class="inventory-accordion-panel" id="expiredPanel" hidden>
+                    <p class="muted">Expired food batches are stored separately for reference.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Batch Quantity</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expiredFoodList">
+                                <tr><td colspan="5" class="muted">No expired items.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inventory-accordion-group">
+                <button type="button" class="inventory-accordion"
+                    aria-expanded="false" aria-controls="usedPanel">
+                    <span>✓ Used Items</span>
+                    <span class="accordion-arrow">⌄</span>
+                </button>
+
+                <div class="inventory-accordion-panel" id="usedPanel" hidden>
+                    <p class="muted">Food batches whose available quantity has reached zero.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Remaining Quantity</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usedFoodList">
+                                <tr><td colspan="5" class="muted">No used items yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section class="page" id="suggestions">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR SMART FOOD ASSISTANT</p>
+                    <h2>FoodSaver AI Assistant</h2>
+                    <p class="muted">Ask questions about your food inventory, expiry dates and usage.</p>
+                </div>
+            </div>
+
+            <div class="ai-chat-card">
+                <div class="ai-chat-header">
+                    <div>
+                        <h3>🌿 FoodSaver AI</h3>
+                        <p>Your personal food management assistant</p>
+                    </div>
+                    <span class="ai-status">● Online</span>
+                </div>
+
+                <div class="ai-chat-messages" id="chatMessages" aria-live="polite">
+                    <div class="chat-message ai-message">
+                        <div class="chat-avatar">🌿</div>
+                        <div class="chat-bubble">
+                            Hi! I'm your FoodSaver AI assistant. 👋
+                            <br><br>
+                            You can ask me questions like:
+                            <ul>
+                                <li>Which food expires today?</li>
+                                <li>Mere paas kitna milk bacha hai?</li>
+                                <li>What should I use first?</li>
+                                <li>Show my recent food usage.</li>
+                            </ul>
+                            Ask me anything about your food inventory!
+                        </div>
+                    </div>
+                </div>
+
+                <form class="ai-chat-input-area" id="chatForm">
+                    <input type="text" id="chatInput"
+                        placeholder="Ask something about your food..."
+                        maxlength="2000" autocomplete="off" required>
+                    <button type="submit" id="sendChatBtn">Send ➤</button>
+                </form>
+
+                <p class="ai-chat-note">
+                    FoodSaver AI answers using your personal inventory data.
+                </p>
+            </div>
+        </section>
+
+        <!-- USAGE HISTORY -->
+        <section class="page" id="history">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACTIVITY</p>
+                    <h2>Usage History</h2>
+                    <p class="muted">Select food and record how much you have used.</p>
+                </div>
+            </div>
+
+            <form id="usageForm" class="form-card">
+                <h3>Record Food Usage</h3>
+                <p class="muted">Choose an inventory item and enter the quantity consumed.</p>
+
+                <div class="form-grid">
+                    <label>
+                        Select food item
+                        <select id="usageFood" required>
+                            <option value="">Select food</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Available quantity
+                        <input type="text" id="usageAvailable" readonly placeholder="Select a food item">
+                    </label>
+
+                    <label>
+                        Quantity used
+                        <input type="number" id="usageQuantity" min="0.01" step="0.01"
+                            placeholder="Enter quantity" required>
+                    </label>
+
+                    <label>
+                        Unit
+                        <input type="text" id="usageUnit" readonly placeholder="Automatically selected">
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-btn" id="recordUsageBtn">
+                    Record Usage
+                </button>
+
+                <p id="usageFormMessage" class="form-error" hidden></p>
+            </form>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Recorded Usage</h2>
+                    <p class="muted">Edit an entry or delete it to restore its quantity to inventory.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Quantity Used</th>
+                            <th>Remaining Quantity</th>
+                            <th>Batch Expiry</th>
+                            <th>Used On</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyList">
+                        <tr>
+                            <td colspan="7" class="muted">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="historyEmptyMessage" class="empty-message" hidden>
+                No usage recorded yet.
+            </p>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="profile">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACCOUNT SETTINGS</p>
+                    <h2>My Profile</h2>
+                    <p class="muted">View and update your account details.</p>
+                </div>
+            </div>
+
+            <form id="profileForm" class="form-card" autocomplete="off">
+                <h3>Personal Information</h3>
+
+                <div class="form-grid">
+                    <label>
+                        Full Name
+                        <input type="text" id="profileName" placeholder="Enter your name"
+                            maxlength="100" required autocomplete="off">
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input type="email" id="profileEmail" placeholder="Enter your email"
+                            maxlength="150" required autocomplete="off">
+                    </label>
+
+                    <label>
+                        Current Password
+                        <input type="password" id="currentPassword"
+                            name="profile-current-password"
+                            placeholder="Enter your current password"
+                            required autocomplete="new-password" readonly
+                            onfocus="this.removeAttribute('readonly')">
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-btn" id="saveProfileBtn">
+                    Save Changes
+                </button>
+
+                <p id="profileMessage" class="muted" hidden></p>
+            </form>
+
+            <div class="info-card" style="margin-top: 24px;">
+                <h3>Account</h3>
+                <p class="muted">You can safely sign out of your FoodSaver account here.</p>
+                <button type="button" class="primary-btn" id="logoutBtn"
+                    style="background: #b85c5c;">Logout</button>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page" id="about">
+            <div class="info-card">
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+                <h2>FoodSaver</h2>
+                <p>
+                    FoodSaver is a food waste management project that helps users
+                    record food purchases, monitor expiry dates, manage available
+                    quantities, and maintain a usage history.
+                </p>
+                <p>
+                    When food is used, the system deducts the requested quantity
+                    from eligible batches in First Expiry, First Out (FEFO) order.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script>
+document.querySelectorAll(".inventory-accordion").forEach(button => {
+    button.addEventListener("click", () => {
+        const panelId = button.getAttribute("aria-controls");
+        const panel = document.getElementById(panelId);
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        panel.hidden = isOpen;
+        button.setAttribute("aria-expanded", String(!isOpen));
+        button.classList.toggle("open", !isOpen);
+    });
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

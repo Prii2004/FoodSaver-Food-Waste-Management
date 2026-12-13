@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSaver | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+
+    <div class="leaf leaf-one">❧</div>
+    <div class="leaf leaf-two">❧</div>
+    <div class="leaf leaf-three">❧</div>
+    <div class="leaf leaf-four">❧</div>
+
+    <main class="auth-wrapper">
+
+        <header class="brand-header">
+            <div class="brand-logo">
+                <span class="logo-leaf">✦</span>
+                <h1>FoodSaver</h1>
+            </div>
+            <p>Manage Food Smartly, Reduce Waste</p>
+        </header>
+
+        <section class="auth-card">
+
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="tab active">
+                    <span>♙</span> Login
+                </button>
+
+                <button type="button" id="signupTab" class="tab">
+                    <span>♧</span> Sign Up
+                </button>
+            </div>
+
+            <div id="loginSection">
+
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to manage your food inventory.</p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span>✉</span>
+                        <input type="email" id="loginEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span>♙</span>
+                        <input type="password" id="loginPassword"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Login <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <button type="button" id="showSignup">Create an account</button>
+                </p>
+
+            </div>
+
+            <div id="signupSection" class="hidden">
+
+                <h2>Create Account</h2>
+                <p class="subtitle">Start managing your food smartly.</p>
+
+                <form id="signupForm">
+
+                    <label for="signupName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span>♙</span>
+                        <input type="text" id="signupName"
+                            placeholder="Enter your full name"
+                            maxlength="100" required>
+                    </div>
+
+                    <label for="signupEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span>✉</span>
+                        <input type="email" id="signupEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <label for="signupPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span>♙</span>
+                        <input type="password" id="signupPassword"
+                            placeholder="Minimum 8 characters"
+                            minlength="8" required>
+                    </div>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <span>♙</span>
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Create Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <button type="button" id="showLogin">Login</button>
+                </p>
+
+            </div>
+
+            <p id="message" class="message"></p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 FoodSaver | Smart Food Management</p>
+        </footer>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
